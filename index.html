@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RETRO//FUTURE — ARPG Prototype</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #05070d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }
+    #game-container {
+      border: 1px solid #1a2332;
+      box-shadow: 0 0 40px rgba(0, 212, 170, 0.1);
+    }
+    #hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      color: #00d4aa;
+      font-size: 14px;
+      pointer-events: none;
+      text-shadow: 0 0 8px rgba(0, 212, 170, 0.5);
+      z-index: 100;
+    }
+    #hud .stat { margin-bottom: 4px; }
+    #hud .label { color: #556677; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; }
+    #hud .value { color: #00d4aa; font-size: 18px; font-weight: bold; }
+    #hud .value.hp { color: #ff4444; text-shadow: 0 0 8px rgba(255, 68, 68, 0.5); }
+    #instructions {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      color: #556677;
+      font-size: 11px;
+      pointer-events: none;
+      z-index: 100;
+    }
+    #instructions .key { color: #00d4aa; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="stat"><span class="label">HP</span> <span class="value hp" id="hp-value">100</span></div>
+    <div class="stat"><span class="label">Level</span> <span class="value" id="level-value">1</span></div>
+    <div class="stat"><span class="label">Gold</span> <span class="value" id="gold-value">0</span></div>
+  </div>
+  <div id="instructions">
+    <span class="key">WASD</span> move &nbsp;·&nbsp; <span class="key">Click</span> attack &nbsp;·&nbsp; <span class="key">Walk over</span> loot to collect
+  </div>
+  <div id="game-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/dungeon.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
